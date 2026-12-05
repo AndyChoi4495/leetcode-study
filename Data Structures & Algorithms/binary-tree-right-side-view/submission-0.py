@@ -1,0 +1,31 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+        
+        # first facing right side node will store in result
+        # it mean one level can be stored one node
+        # prority is right side node if root is empty return empty
+        res = []
+
+        if not root:
+            return []
+
+        def dfs(root, level):
+            if not root:
+                return 
+
+            if len(res) == level:
+                res.append(root.val)
+
+            dfs(root.right, level + 1)
+            dfs(root.left, level + 1)
+        dfs(root, 0)
+        return res
+
+            

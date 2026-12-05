@@ -1,0 +1,17 @@
+class Solution:
+    def isAnagram(self, s: str, t: str) -> bool:
+        hashs = {}
+        hasht = {}
+
+        if len(s) != len(t):
+            return False
+
+        for i in range(len(s)):
+            hashs[s[i]] = 1 + hashs.get(s[i], 0)
+            hasht[t[i]] = 1 + hasht.get(t[i], 0)
+        
+        if hashs == hasht:
+            return True
+        
+        return False
+        
